@@ -1,7 +1,13 @@
+from datetime import datetime
+
 from fastapi import APIRouter, HTTPException
 
-from app.ops import agent, logic, store
+from app.ops import agent, assistant, checkout as checkout_logic, logic, store
 from app.ops.models import (
+    ChatRequest,
+    ChatResponse,
+    CheckoutRequest,
+    CheckoutResponse,
     Delivery,
     DeliveryCreate,
     Inventory,
@@ -58,6 +64,44 @@ def get_order(order_id: str) -> Order:
     return order
 
 
+@router.get("/orders/{order_id}/tracking")
+def get_order_tracking(order_id: str) -> dict:
+    order = store.orders.get(order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Order not found")
+
+    delivery = store.deliveries.get(order_id)
+    supplier = store.suppliers.get(order.supplier_id)
+    eta = delivery.eta if delivery else order.expected_delivery
+    now = datetime.utcnow()
+
+    total_seconds = max((eta - order.order_date).total_seconds(), 1)
+    elapsed_seconds = max((now - order.order_date).total_seconds(), 0)
+    progress = min(elapsed_seconds / total_seconds, 1.0)
+
+    if progress >= 1.0:
+        stage = "delivered"
+    elif progress >= 0.66:
+        stage = "out_for_delivery"
+    elif progress >= 0.33:
+        stage = "distribution_center"
+    else:
+        stage = "preparing"
+
+    return {
+        "order_id": order.id,
+        "product": order.product,
+        "supplier_name": supplier.name if supplier else "Unknown",
+        "quantity": order.quantity,
+        "stage": stage,
+        "progress": round(progress, 3),
+        "minutes_remaining": max(int(logic.hours_until(eta, now=now) * 60), 0),
+        "eta": eta,
+        "status": delivery.status.value if delivery else order.status.value,
+        "delay_info": delivery.delay_info if delivery else None,
+    }
+
+
 @router.get("/deliveries", response_model=list[Delivery])
 def list_deliveries() -> list[Delivery]:
     return list(store.deliveries.values())
@@ -104,6 +148,21 @@ def trigger_scenario(name: str) -> list[Recommendation]:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return agent.run_agent_cycle()
+
+
+@router.post("/checkout", response_model=CheckoutResponse)
+def checkout_cart(payload: CheckoutRequest) -> CheckoutResponse:
+    try:
+        results, total = checkout_logic.checkout(payload.items)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return CheckoutResponse(orders=results, order_total=total)
+
+
+@router.post("/assistant/chat", response_model=ChatResponse)
+def assistant_chat(payload: ChatRequest) -> ChatResponse:
+    reply, quick_replies = assistant.respond(payload.message)
+    return ChatResponse(reply=reply, quick_replies=quick_replies)
 
 
 @router.get("/dashboard")

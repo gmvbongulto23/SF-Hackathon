@@ -26,6 +26,8 @@ SUPPLIER_MILK_PRIMARY = "supplier-milk-primary"
 SUPPLIER_MILK_BACKUP = "supplier-milk-backup"
 SUPPLIER_FLOUR_PRIMARY = "supplier-flour-primary"
 SUPPLIER_FLOUR_BACKUP = "supplier-flour-backup"
+SUPPLIER_EGGS_PRIMARY = "supplier-eggs-primary"
+SUPPLIER_EGGS_BACKUP = "supplier-eggs-backup"
 ORDER_MILK = "order-milk"
 ORDER_FLOUR = "order-flour"
 
@@ -46,6 +48,11 @@ def seed_baseline() -> None:
         products_supplied=["milk"],
         reliability_status=ReliabilityStatus.RELIABLE,
         contact_info="orders@dairyfarms.example",
+        rating=4.6,
+        distance_km=1.8,
+        tags=["Organic"],
+        price_per_unit=1.2,
+        unit="L",
     )
     suppliers[SUPPLIER_MILK_BACKUP] = Supplier(
         id=SUPPLIER_MILK_BACKUP,
@@ -53,6 +60,11 @@ def seed_baseline() -> None:
         products_supplied=["milk"],
         reliability_status=ReliabilityStatus.RELIABLE,
         contact_info="orders@valleydairy.example",
+        rating=4.3,
+        distance_km=5.2,
+        tags=["Local"],
+        price_per_unit=1.1,
+        unit="L",
     )
     suppliers[SUPPLIER_FLOUR_PRIMARY] = Supplier(
         id=SUPPLIER_FLOUR_PRIMARY,
@@ -60,6 +72,11 @@ def seed_baseline() -> None:
         products_supplied=["flour"],
         reliability_status=ReliabilityStatus.RELIABLE,
         contact_info="orders@grainmills.example",
+        rating=4.4,
+        distance_km=3.6,
+        tags=["Bulk Deals"],
+        price_per_unit=0.65,
+        unit="kg",
     )
     suppliers[SUPPLIER_FLOUR_BACKUP] = Supplier(
         id=SUPPLIER_FLOUR_BACKUP,
@@ -67,6 +84,35 @@ def seed_baseline() -> None:
         products_supplied=["flour"],
         reliability_status=ReliabilityStatus.INCONSISTENT,
         contact_info="orders@goldenwheat.example",
+        rating=3.8,
+        distance_km=6.1,
+        tags=["Bulk Deals"],
+        price_per_unit=0.58,
+        unit="kg",
+    )
+    suppliers[SUPPLIER_EGGS_PRIMARY] = Supplier(
+        id=SUPPLIER_EGGS_PRIMARY,
+        name="Happy Hens Supply",
+        products_supplied=["eggs"],
+        reliability_status=ReliabilityStatus.RELIABLE,
+        contact_info="orders@happyhens.example",
+        rating=4.0,
+        distance_km=2.5,
+        tags=["Free-Range"],
+        price_per_unit=2.8,
+        unit="dozen",
+    )
+    suppliers[SUPPLIER_EGGS_BACKUP] = Supplier(
+        id=SUPPLIER_EGGS_BACKUP,
+        name="FreshBreak Wholesale",
+        products_supplied=["eggs"],
+        reliability_status=ReliabilityStatus.RELIABLE,
+        contact_info="orders@freshbreak.example",
+        rating=4.0,
+        distance_km=4.0,
+        tags=["Bulk Deals"],
+        price_per_unit=2.4,
+        unit="dozen",
     )
 
     milk_expected = now + timedelta(hours=2)
@@ -99,6 +145,9 @@ def seed_baseline() -> None:
     )
     inventory["flour"] = Inventory(
         product="flour", current_quantity=100, avg_usage_per_hour=10, minimum_required_quantity=30
+    )
+    inventory["eggs"] = Inventory(
+        product="eggs", current_quantity=60, avg_usage_per_hour=8, minimum_required_quantity=25
     )
 
 

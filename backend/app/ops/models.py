@@ -22,6 +22,11 @@ class Supplier(BaseModel):
     products_supplied: list[str]
     reliability_status: ReliabilityStatus
     contact_info: str
+    rating: float = 4.5
+    distance_km: float = 3.0
+    tags: list[str] = Field(default_factory=list)
+    price_per_unit: float = 1.0
+    unit: str = "unit"
 
 
 class SupplierCreate(BaseModel):
@@ -29,6 +34,11 @@ class SupplierCreate(BaseModel):
     products_supplied: list[str]
     reliability_status: ReliabilityStatus
     contact_info: str
+    rating: float = 4.5
+    distance_km: float = 3.0
+    tags: list[str] = Field(default_factory=list)
+    price_per_unit: float = 1.0
+    unit: str = "unit"
 
 
 class Order(BaseModel):
@@ -94,3 +104,38 @@ class Recommendation(BaseModel):
     status: RecommendationStatus = RecommendationStatus.PENDING
     created_at: datetime = Field(default_factory=datetime.utcnow)
     accepted_at: datetime | None = None
+
+
+class CheckoutItem(BaseModel):
+    product: str
+    supplier_id: str
+    quantity: int
+
+
+class CheckoutRequest(BaseModel):
+    items: list[CheckoutItem]
+
+
+class CheckoutOrderResult(BaseModel):
+    order_id: str
+    product: str
+    supplier_id: str
+    supplier_name: str
+    quantity: int
+    unit_price: float
+    line_total: float
+    eta: datetime
+
+
+class CheckoutResponse(BaseModel):
+    orders: list[CheckoutOrderResult]
+    order_total: float
+
+
+class ChatRequest(BaseModel):
+    message: str
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    quick_replies: list[str]

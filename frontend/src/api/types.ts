@@ -37,11 +37,71 @@ export interface Recommendation {
   accepted_at: string | null
 }
 
+export interface Supplier {
+  id: string
+  name: string
+  products_supplied: string[]
+  reliability_status: 'reliable' | 'inconsistent'
+  contact_info: string
+  rating: number
+  distance_km: number
+  tags: string[]
+  price_per_unit: number
+  unit: string
+}
+
 export interface DashboardResponse {
   delivery_summary: Record<string, number>
   inventory: InventoryView[]
   orders: OrderView[]
   recommendations: Recommendation[]
+}
+
+export interface CheckoutItem {
+  product: string
+  supplier_id: string
+  quantity: number
+}
+
+export interface CheckoutOrderResult {
+  order_id: string
+  product: string
+  supplier_id: string
+  supplier_name: string
+  quantity: number
+  unit_price: number
+  line_total: number
+  eta: string
+}
+
+export interface CheckoutResponse {
+  orders: CheckoutOrderResult[]
+  order_total: number
+}
+
+export type TrackingStage = 'preparing' | 'distribution_center' | 'out_for_delivery' | 'delivered'
+
+export interface OrderTracking {
+  order_id: string
+  product: string
+  supplier_name: string
+  quantity: number
+  stage: TrackingStage
+  progress: number
+  minutes_remaining: number
+  eta: string
+  status: string
+  delay_info: string | null
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  text: string
+}
+
+export interface ChatResponse {
+  reply: string
+  quick_replies: string[]
 }
 
 export type ApiErrorKind = 'config' | 'network' | 'timeout' | 'http' | 'parse'
