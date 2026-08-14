@@ -775,3 +775,325 @@ tbody tr:hover {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Menu button */
+
+.app-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--color-border);
+  color: var(--color-lilac-dark);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+}
+
+.app-menu-button:hover {
+  background: linear-gradient(135deg, var(--color-lilac) 0%, var(--color-mint) 100%);
+  color: white;
+}
+
+/* Account drawer */
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 31, 56, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex;
+}
+
+.drawer-panel {
+  width: min(360px, 88vw);
+  height: 100%;
+  background: linear-gradient(160deg, #f6f2ff 0%, #fdf6e8 55%, #eafcf1 100%);
+  box-shadow: 12px 0 40px -12px rgba(36, 31, 56, 0.35);
+  padding: 1.5rem 1.25rem 2rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.drawer-close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.25rem 0 1.5rem;
+  padding-right: 2.5rem;
+}
+
+.drawer-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: white;
+  color: var(--color-lilac-dark);
+  flex-shrink: 0;
+}
+
+.drawer-profile strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.drawer-profile p {
+  margin: 0.1rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.drawer-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.drawer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.drawer-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+  color: var(--color-lilac-dark);
+  flex-shrink: 0;
+}
+
+.drawer-row-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.drawer-row-text strong {
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+
+.drawer-row-text span {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.drawer-chevron {
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.drawer-chevron-open {
+  transform: rotate(180deg);
+}
+
+.drawer-row-content {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  margin: -0.3rem 0 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.drawer-hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.drawer-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-border);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-switch-on {
+  background: linear-gradient(135deg, var(--color-lilac) 0%, var(--color-mint) 100%);
+}
+
+.toggle-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.15s ease;
+}
+
+.toggle-switch-on .toggle-switch-knob {
+  left: 21px;
+}
+
+.drawer-preference-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+}
+
+.drawer-preference-row select {
+  border: none;
+  background: transparent;
+  color: var(--color-lilac-dark);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.drawer-cta-button {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: linear-gradient(135deg, var(--color-lilac) 0%, var(--color-mint) 100%);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: linear-gradient(135deg, #ede4ff 0%, #eafcf1 100%);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.plan-card-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-lilac-dark);
+}
+
+.plan-card-name {
+  font-size: 1.15rem;
+}
+
+.plan-card-price {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.plan-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.plan-features li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+}
+
+.plan-features li span {
+  color: var(--color-good-fg);
+  font-weight: 800;
+}
+
+.drawer-accounts {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.drawer-accounts-label {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+
+.drawer-accounts-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.drawer-accounts-buttons button {
+  flex: 1;
+  padding: 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-lilac);
+  background: white;
+  color: var(--color-lilac-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawer-footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}

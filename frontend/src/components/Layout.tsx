@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { AccountDrawer } from './AccountDrawer'
 
 const NAV_ITEMS: { label: string; to: string }[] = [
   { label: 'New Order', to: '/order/new' },
@@ -29,10 +31,25 @@ function NavDotIcon() {
   )
 }
 
+function MenuIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  )
+}
+
 export function Layout() {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
   return (
     <div className="app-shell">
       <header className="app-header">
+        <button type="button" className="app-menu-button" aria-label="Open account menu" onClick={() => setDrawerOpen(true)}>
+          <MenuIcon />
+        </button>
         <NavLink to="/" className="app-header-link">
           <span className="app-header-icon">
             <CartIcon />
@@ -64,6 +81,7 @@ export function Layout() {
           </div>
         </main>
       </div>
+      <AccountDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   )
 }
